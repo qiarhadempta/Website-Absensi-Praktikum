@@ -31,4 +31,17 @@ return [
     ['POST', '/aslab/attendance/manual', 'AttendanceController@manualSave'],
     ['GET', '/mahasiswa/attendance', 'AttendanceController@studentPage'],
     ['POST', '/mahasiswa/attendance', 'AttendanceController@submit'],
+
+    // Modul Penilaian & Poin Keaktifan
+    ['GET', '/grades', 'GradeController@input'],
+    ['GET', '/grades/input', 'GradeController@input'],
+    ['POST', '/grades/input', 'GradeController@saveInput'],
+    ['GET', '/grades/components', 'GradeController@components'],
+    ['POST', '/grades/components', 'GradeController@saveComponent'],
+    ['POST', '/grades/components/delete', 'GradeController@deleteComponent'],
+    ['GET', '/points', 'PointController@index'],
+    ['POST', '/points', 'PointController@store'],
+    ['GET', '/aslab/points', 'PointController@index'],
+    ['POST', '/aslab/points', 'PointController@store'],
+    ['GET', '/mahasiswa/grades', 'GradeController@mine'],
 ];
