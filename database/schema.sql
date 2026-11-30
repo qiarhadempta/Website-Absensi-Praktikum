@@ -40,3 +40,39 @@ CREATE TABLE IF NOT EXISTS enrollments (
   CONSTRAINT fk_enrollments_course FOREIGN KEY (course_id) REFERENCES courses (id) ON DELETE CASCADE,
   CONSTRAINT fk_enrollments_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Tahap 3: sesi presensi dinamis dan rekaman kehadiran praktikan
+
+CREATE TABLE IF NOT EXISTS lab_sessions (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  course_id INT UNSIGNED NOT NULL,
+  session_number TINYINT UNSIGNED NOT NULL,
+  session_date DATE NOT NULL,
+  note VARCHAR(255) NULL DEFAULT NULL,
+  token_secret VARCHAR(64) NOT NULL,
+  status ENUM('draft','open','closed') NOT NULL DEFAULT 'draft',
+  opened_by INT UNSIGNED NULL DEFAULT NULL,
+  opened_at TIMESTAMP NULL DEFAULT NULL,
+  closed_at TIMESTAMP NULL DEFAULT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_lab_sessions_course_num (course_id, session_number),
+  CONSTRAINT fk_lab_sessions_course FOREIGN KEY (course_id) REFERENCES courses (id) ON DELETE CASCADE,
+  CONSTRAINT fk_lab_sessions_opened_by FOREIGN KEY (opened_by) REFERENCES users (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS attendances (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  session_id INT UNSIGNED NOT NULL,
+  user_id INT UNSIGNED NOT NULL,
+  status ENUM('hadir','izin','sakit','alpa') NOT NULL DEFAULT 'hadir',
+  source ENUM('token','manual') NOT NULL DEFAULT 'token',
+  reason VARCHAR(255) NULL DEFAULT NULL,
+  recorded_by INT UNSIGNED NULL DEFAULT NULL,
+  recorded_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_attendances_session_user (session_id, user_id),
+  CONSTRAINT fk_attendances_session FOREIGN KEY (session_id) REFERENCES lab_sessions (id) ON DELETE CASCADE,
+  CONSTRAINT fk_attendances_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+  CONSTRAINT fk_attendances_recorded_by FOREIGN KEY (recorded_by) REFERENCES users (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
