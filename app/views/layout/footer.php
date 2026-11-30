@@ -5,7 +5,7 @@
     <!-- BARIS 3: FOOTER -->
     <tr style="height: 1%;">
         <td class="text-center text-secondary py-3 border-top border-secondary">
-            <small>&copy; <?= date('Y') ?> Sistem Informasi Presensi &amp; Penilaian Praktikum</small>
+            <small>Chantiqia Rhadempta Ayu Parasasti - D1041241067</small>
         </td>
     </tr>
 </table>
