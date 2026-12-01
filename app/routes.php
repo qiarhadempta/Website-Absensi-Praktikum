@@ -44,4 +44,9 @@ return [
     ['GET', '/aslab/points', 'PointController@index'],
     ['POST', '/aslab/points', 'PointController@store'],
     ['GET', '/mahasiswa/grades', 'GradeController@mine'],
+
+    // Modul Rekapitulasi & Ekspor
+    ['GET', '/recap', 'RecapController@course'],
+    ['GET', '/recap/export', 'RecapController@export'],
+    ['GET', '/mahasiswa/recap', 'RecapController@mine'],
 ];

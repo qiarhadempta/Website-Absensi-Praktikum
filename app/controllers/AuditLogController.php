@@ -12,7 +12,9 @@ class AuditLogController
             die('Akses ditolak. Halaman ini khusus Dosen Pengampu.');
         }
 
-        $logs = []; // Akan diisi query setelah tabel audit_logs dibuat di Tahap 3
+        $category = trim($_GET['category'] ?? '');
+        $logs     = AuditLog::latest($category);
+
         require BASE_PATH . '/app/views/admin/audit_logs.php';
     }
 }

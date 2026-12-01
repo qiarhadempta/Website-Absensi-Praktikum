@@ -60,6 +60,13 @@ class AttendanceController
         }
 
         Attendance::upsertManual($sessionId, $studentId, $status, $reason, (int) $_SESSION['user']['id']);
+        AuditLog::record(
+            (int) $_SESSION['user']['id'],
+            'presensi',
+            'Koreksi Presensi Manual',
+            "Sesi ID #{$sessionId}, Praktikan ID #{$studentId} diubah ke '{$status}' ({$reason})"
+        );
+
         $_SESSION['flash_success'] = 'Koreksi presensi manual berhasil disimpan.';
         redirect('/aslab/sessions/show?id=' . $sessionId);
     }
